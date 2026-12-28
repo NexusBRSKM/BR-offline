@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <declare-styleable name="SpeedometerView">
+        <attr name="speed_arcWidth" format="dimension" />
+        <attr name="speed_currentSpeed" format="integer" />
+        <attr name="speed_font" format="reference" />
+        <attr name="speed_maxSpeed" format="integer" />
+    </declare-styleable>
+
+</resources>
