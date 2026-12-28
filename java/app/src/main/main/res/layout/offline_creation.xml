@@ -1,0 +1,237 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/creation_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:clickable="true"
+    android:focusableInTouchMode="true"
+    android:visibility="gone">
+
+    <TextView
+        android:id="@+id/creation_back"
+        android:layout_width="@dimen/_28sdp"
+        android:layout_height="@dimen/_28sdp"
+        android:layout_marginStart="@dimen/_20sdp"
+        android:layout_marginTop="@dimen/_10sdp"
+        android:background="@drawable/creation_round"
+        android:gravity="center"
+        android:includeFontPadding="false"
+        android:text="‹"
+        android:textColor="#FFFFFFFF"
+        android:textSize="@dimen/_20sdp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/_8sdp"
+        android:fontFamily="@font/montserrat_bold"
+        android:shadowColor="#AA000000"
+        android:shadowRadius="4"
+        android:text="Создание персонажа"
+        android:textColor="#FFFFFFFF"
+        android:textSize="@dimen/_13sdp"
+        app:layout_constraintBottom_toBottomOf="@id/creation_back"
+        app:layout_constraintStart_toEndOf="@id/creation_back"
+        app:layout_constraintTop_toTopOf="@id/creation_back" />
+
+    <TextView
+        android:id="@+id/creation_city_label"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/_24sdp"
+        android:layout_marginBottom="@dimen/_4sdp"
+        android:fontFamily="@font/montserrat_bold"
+        android:shadowColor="#AA000000"
+        android:shadowRadius="4"
+        android:text="Спавн"
+        android:textColor="#FFFFFFFF"
+        android:textSize="@dimen/_12sdp"
+        app:layout_constraintBottom_toTopOf="@+id/creation_city"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <TextView
+        android:id="@+id/creation_city"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/_24sdp"
+        android:layout_marginBottom="@dimen/_16sdp"
+        android:background="@drawable/creation_badge"
+        android:fontFamily="@font/montserrat_bold"
+        android:paddingStart="@dimen/_6sdp"
+        android:paddingTop="@dimen/_2sdp"
+        android:paddingEnd="@dimen/_6sdp"
+        android:paddingBottom="@dimen/_2sdp"
+        android:text="БАТЫРЕВО"
+        android:textColor="#FFFFFFFF"
+        android:textSize="@dimen/_11sdp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <ScrollView
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="@dimen/_10sdp"
+        android:layout_marginEnd="@dimen/_10sdp"
+        android:layout_marginBottom="@dimen/_10sdp"
+        android:background="@drawable/creation_panel"
+        android:fillViewport="true"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintWidth_percent="0.39">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="@dimen/_12sdp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/creation_male"
+                    android:layout_width="0dp"
+                    android:layout_height="@dimen/_24sdp"
+                    android:layout_marginEnd="@dimen/_3sdp"
+                    android:layout_weight="1"
+                    android:background="@drawable/creation_tab_bg"
+                    android:fontFamily="@font/montserrat_bold"
+                    android:gravity="center"
+                    android:text="♂ Мужчина"
+                    android:textColor="@color/creation_tab_text"
+                    android:textSize="@dimen/_9sdp" />
+
+                <TextView
+                    android:id="@+id/creation_female"
+                    android:layout_width="0dp"
+                    android:layout_height="@dimen/_24sdp"
+                    android:layout_marginStart="@dimen/_3sdp"
+                    android:layout_weight="1"
+                    android:background="@drawable/creation_tab_bg"
+                    android:fontFamily="@font/montserrat_bold"
+                    android:gravity="center"
+                    android:text="♀ Женщина"
+                    android:textColor="@color/creation_tab_text"
+                    android:textSize="@dimen/_9sdp" />
+            </LinearLayout>
+
+            <HorizontalScrollView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_8sdp"
+                android:scrollbars="none">
+
+                <LinearLayout
+                    android:id="@+id/creation_cards"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal" />
+            </HorizontalScrollView>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_8sdp"
+                android:layout_marginBottom="@dimen/_4sdp"
+                android:fontFamily="@font/montserrat_bold"
+                android:text="Полное имя твоего персонажа"
+                android:textColor="#FFFFFFFF"
+                android:textSize="@dimen/_8sdp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <com.byreytiz.game.gui.keyboard.KeyboardEditText
+                    android:id="@+id/creation_name"
+                    android:layout_width="0dp"
+                    android:layout_height="@dimen/_28sdp"
+                    android:layout_marginEnd="@dimen/_6sdp"
+                    android:layout_weight="1"
+                    android:background="@drawable/creation_field"
+                    android:hint="Name"
+                    android:imeOptions="actionDone|flagNoExtractUi"
+                    android:inputType="textNoSuggestions"
+                    android:paddingStart="@dimen/_8sdp"
+                    android:paddingEnd="@dimen/_8sdp"
+                    android:singleLine="true"
+                    android:textColor="#FFFFFFFF"
+                    android:textColorHint="#FF8D89A0"
+                    android:textSize="@dimen/_9sdp" />
+
+                <com.byreytiz.game.gui.keyboard.KeyboardEditText
+                    android:id="@+id/creation_surname"
+                    android:layout_width="0dp"
+                    android:layout_height="@dimen/_28sdp"
+                    android:layout_marginEnd="@dimen/_6sdp"
+                    android:layout_weight="1"
+                    android:background="@drawable/creation_field"
+                    android:hint="Surname"
+                    android:imeOptions="actionDone|flagNoExtractUi"
+                    android:inputType="textNoSuggestions"
+                    android:paddingStart="@dimen/_8sdp"
+                    android:paddingEnd="@dimen/_8sdp"
+                    android:singleLine="true"
+                    android:textColor="#FFFFFFFF"
+                    android:textColorHint="#FF8D89A0"
+                    android:textSize="@dimen/_9sdp" />
+
+                <TextView
+                    android:id="@+id/creation_random"
+                    android:layout_width="@dimen/_28sdp"
+                    android:layout_height="@dimen/_28sdp"
+                    android:background="@drawable/creation_field"
+                    android:gravity="center"
+                    android:text="⚄"
+                    android:textColor="#FFFFFFFF"
+                    android:textSize="@dimen/_15sdp" />
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_8sdp"
+                android:layout_marginBottom="@dimen/_4sdp"
+                android:fontFamily="@font/montserrat_bold"
+                android:text="Введи промокод"
+                android:textColor="#FFFFFFFF"
+                android:textSize="@dimen/_8sdp" />
+
+            <com.byreytiz.game.gui.keyboard.KeyboardEditText
+                android:id="@+id/creation_promo"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/_28sdp"
+                android:background="@drawable/creation_field"
+                android:hint="Введи пригласительный промокод"
+                android:imeOptions="actionDone|flagNoExtractUi"
+                android:inputType="textNoSuggestions"
+                android:paddingStart="@dimen/_8sdp"
+                android:paddingEnd="@dimen/_8sdp"
+                android:singleLine="true"
+                android:textColor="#FFFFFFFF"
+                android:textColorHint="#FF8D89A0"
+                android:textSize="@dimen/_9sdp" />
+
+            <TextView
+                android:id="@+id/creation_continue"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_10sdp"
+                android:background="@drawable/creation_button"
+                android:fontFamily="@font/montserrat_bold"
+                android:gravity="center"
+                android:paddingTop="@dimen/_8sdp"
+                android:paddingBottom="@dimen/_8sdp"
+                android:text="Продолжить"
+                android:textColor="#FFFFFFFF"
+                android:textSize="@dimen/_10sdp" />
+        </LinearLayout>
+    </ScrollView>
+</androidx.constraintlayout.widget.ConstraintLayout>

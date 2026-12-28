@@ -1,0 +1,349 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/pause_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/main_menu_bg"
+    android:clickable="true"
+    android:focusable="true"
+    android:visibility="gone">
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/pause_top_line"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintGuide_percent="0.044" />
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/pause_left_line"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent="0.11875" />
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/pause_right_line"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent="0.88125" />
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/pause_bottom_left"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent="0.2942" />
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/pause_bottom_right"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent="0.70625" />
+
+    <LinearLayout
+        android:id="@+id/pause_exit"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:background="@drawable/main_menu_rounded_btn_selector"
+        android:gravity="center"
+        app:layout_constraintHeight_percent="0.0768"
+        app:layout_constraintStart_toStartOf="@id/pause_left_line"
+        app:layout_constraintTop_toTopOf="@+id/pause_top_line"
+        app:layout_constraintWidth_percent="0.1729">
+
+        <ImageView
+            android:layout_width="@dimen/_10sdp"
+            android:layout_height="@dimen/_10sdp"
+            android:layout_marginEnd="@dimen/_4sdp"
+            android:src="@drawable/main_menu_home_icon" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/akrobat_bold"
+            android:text="ВЫЙТИ ИЗ ИГРЫ"
+            android:textColor="#FFFFFFFF"
+            android:textSize="@dimen/_9sdp" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/pause_education"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:background="@drawable/main_menu_rounded_btn_selector"
+        android:gravity="center"
+        app:layout_constraintEnd_toStartOf="@+id/pause_forum"
+        app:layout_constraintHeight_percent="0.0768"
+        app:layout_constraintStart_toEndOf="@id/pause_exit"
+        app:layout_constraintTop_toTopOf="@+id/pause_top_line"
+        app:layout_constraintWidth_percent="0.1375">
+
+        <ImageView
+            android:layout_width="@dimen/_10sdp"
+            android:layout_height="@dimen/_10sdp"
+            android:layout_marginEnd="@dimen/_4sdp"
+            android:src="@drawable/settings_game_based_learning_ic" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/akrobat_bold"
+            android:text="ОБУЧЕНИЕ"
+            android:textColor="#FFFFFFFF"
+            android:textSize="@dimen/_9sdp" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/pause_forum"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:background="@drawable/main_menu_rounded_btn_selector"
+        android:gravity="center"
+        app:layout_constraintEnd_toStartOf="@+id/pause_rules"
+        app:layout_constraintHeight_percent="0.0768"
+        app:layout_constraintStart_toEndOf="@id/pause_education"
+        app:layout_constraintTop_toTopOf="@+id/pause_top_line"
+        app:layout_constraintWidth_percent="0.1229">
+
+        <ImageView
+            android:layout_width="@dimen/_12sdp"
+            android:layout_height="@dimen/_12sdp"
+            android:layout_marginEnd="@dimen/_4sdp"
+            android:src="@drawable/main_menu_forum_icon" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/akrobat_bold"
+            android:text="ФОРУМ"
+            android:textColor="#FFFFFFFF"
+            android:textSize="@dimen/_9sdp" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/pause_rules"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:background="@drawable/main_menu_rounded_btn_selector"
+        android:gravity="center"
+        app:layout_constraintEnd_toStartOf="@+id/pause_commands"
+        app:layout_constraintHeight_percent="0.0768"
+        app:layout_constraintStart_toEndOf="@id/pause_forum"
+        app:layout_constraintTop_toTopOf="@+id/pause_top_line"
+        app:layout_constraintWidth_percent="0.1229">
+
+        <ImageView
+            android:layout_width="@dimen/_13sdp"
+            android:layout_height="@dimen/_13sdp"
+            android:layout_marginEnd="@dimen/_4sdp"
+            android:src="@drawable/main_menu_rules_icon" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/akrobat_bold"
+            android:text="ПРАВИЛА"
+            android:textColor="#FFFFFFFF"
+            android:textSize="@dimen/_9sdp" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/pause_commands"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:background="@drawable/main_menu_rounded_btn_selector"
+        android:gravity="center"
+        app:layout_constraintEnd_toEndOf="@id/pause_right_line"
+        app:layout_constraintHeight_percent="0.0768"
+        app:layout_constraintTop_toTopOf="@+id/pause_top_line"
+        app:layout_constraintWidth_percent="0.1229">
+
+        <ImageView
+            android:layout_width="@dimen/_13sdp"
+            android:layout_height="@dimen/_13sdp"
+            android:layout_marginEnd="@dimen/_4sdp"
+            android:src="@drawable/main_menu_commands_icon" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/akrobat_bold"
+            android:text="КОМАНДЫ"
+            android:textColor="#FFFFFFFF"
+            android:textSize="@dimen/_9sdp" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <LinearLayout
+            android:id="@+id/pause_admin"
+            android:layout_width="@dimen/_70sdp"
+            android:layout_height="wrap_content"
+            android:gravity="center_horizontal"
+            android:orientation="vertical">
+
+            <ImageView
+                android:layout_width="@dimen/_54sdp"
+                android:layout_height="@dimen/_54sdp"
+                android:background="@drawable/main_menu_item_selector_btn"
+                android:duplicateParentState="true"
+                android:scaleType="center"
+                android:src="@drawable/main_menu_admin_icon" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_7sdp"
+                android:fontFamily="@font/akrobat_extra_bold"
+                android:text="АДМИНИСТРАЦИЯ"
+                android:textColor="#FFFFFFFF"
+                android:textSize="@dimen/_8sdp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/pause_settings"
+            android:layout_width="@dimen/_70sdp"
+            android:layout_height="wrap_content"
+            android:gravity="center_horizontal"
+            android:orientation="vertical">
+
+            <ImageView
+                android:layout_width="@dimen/_54sdp"
+                android:layout_height="@dimen/_54sdp"
+                android:background="@drawable/main_menu_item_selector_btn"
+                android:duplicateParentState="true"
+                android:scaleType="center"
+                android:src="@drawable/main_menu_settings_icon" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_7sdp"
+                android:fontFamily="@font/akrobat_extra_bold"
+                android:text="НАСТРОЙКИ"
+                android:textColor="#FFFFFFFF"
+                android:textSize="@dimen/_8sdp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/pause_map"
+            android:layout_width="@dimen/_70sdp"
+            android:layout_height="wrap_content"
+            android:gravity="center_horizontal"
+            android:orientation="vertical">
+
+            <ImageView
+                android:layout_width="@dimen/_54sdp"
+                android:layout_height="@dimen/_54sdp"
+                android:background="@drawable/main_menu_item_selector_btn"
+                android:duplicateParentState="true"
+                android:scaleType="center"
+                android:src="@drawable/main_menu_map_icon" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_7sdp"
+                android:fontFamily="@font/akrobat_extra_bold"
+                android:text="КАРТА"
+                android:textColor="#FFFFFFFF"
+                android:textSize="@dimen/_8sdp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/pause_continue"
+            android:layout_width="@dimen/_70sdp"
+            android:layout_height="wrap_content"
+            android:gravity="center_horizontal"
+            android:orientation="vertical">
+
+            <ImageView
+                android:layout_width="@dimen/_54sdp"
+                android:layout_height="@dimen/_54sdp"
+                android:background="@drawable/main_menu_item_selector_btn"
+                android:duplicateParentState="true"
+                android:scaleType="center"
+                android:src="@drawable/main_menu_continue_icon" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_7sdp"
+                android:fontFamily="@font/akrobat_extra_bold"
+                android:text="ПРОДОЛЖИТЬ"
+                android:textColor="#FFFFFFFF"
+                android:textSize="@dimen/_8sdp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/pause_game_menu"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:background="@drawable/main_menu_shield_bg"
+        android:gravity="center"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintHeight_percent="0.1092"
+        app:layout_constraintStart_toStartOf="@id/pause_bottom_left"
+        app:layout_constraintWidth_percent="0.2125">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/akrobat_bold"
+            android:text="ИГРОВОЕ МЕНЮ"
+            android:textColor="#FFFFFFFF"
+            android:textSize="@dimen/_13sdp" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/pause_afk"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:background="@drawable/main_menu_shield_bg"
+        android:gravity="center"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="@id/pause_bottom_right"
+        app:layout_constraintHeight_percent="0.1092"
+        app:layout_constraintWidth_percent="0.1828">
+
+        <ImageView
+            android:layout_width="@dimen/_16sdp"
+            android:layout_height="@dimen/_16sdp"
+            android:layout_marginEnd="@dimen/_5sdp"
+            android:src="@drawable/main_menu_afk_icon" />
+
+        <TextView
+            android:id="@+id/pause_timer"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/akrobat_bold"
+            android:text="НА ПАУЗЕ:  00:00"
+            android:textColor="#FFFFFFFF"
+            android:textSize="@dimen/_10sdp" />
+    </LinearLayout>
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/_14sdp"
+        android:layout_marginBottom="@dimen/_9sdp"
+        android:fontFamily="@font/akrobat_bold"
+        android:text="@string/app_name"
+        android:textAllCaps="true"
+        android:textColor="#FFFFFFFF"
+        android:textSize="@dimen/_6sdp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+</androidx.constraintlayout.widget.ConstraintLayout>

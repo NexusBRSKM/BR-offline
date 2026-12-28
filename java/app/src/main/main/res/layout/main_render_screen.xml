@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/main_fl_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:layout_gravity="bottom">
+
+    <SurfaceView
+        android:id="@+id/main_sv"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <FrameLayout
+        android:id="@+id/ui_layout"
+        android:visibility="visible"
+        android:layout_width="fill_parent"
+        android:layout_height="fill_parent">
+        <View android:id="@+id/dark_screen" android:background="#ff000000" android:visibility="visible" android:layout_width="fill_parent" android:layout_height="fill_parent" android:alpha="0.0" />
+        <include layout="@layout/bhud_layout" />
+        <include layout="@layout/bspeed_layout"/>
+        <include layout="@layout/mt_chat" />
+        <include layout="@layout/radial_menu" />
+        <include layout="@layout/donate_reytiz" />
+        <include layout="@layout/donat_sc" />
+        <include layout="@layout/donate_podt" />
+        <include layout="@layout/offline_tablet" />
+        <include layout="@layout/offline_creation" />
+        <include layout="@layout/offline_pause" />
+        <include layout="@layout/mt_keyboard" />
+        <include layout="@layout/br_serverselect" />
+
+        <TextView
+            android:id="@+id/smenishpidor"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="16dp"
+            android:layout_marginTop="1dp"
+            android:fontFamily="@font/montserrat_bolditalic"
+            android:text="by weikton x reytiz"
+            android:alpha="0.7"
+            android:textColor="#5c5c5c"
+            android:textSize="8sp" />
+    </FrameLayout>
+</FrameLayout>

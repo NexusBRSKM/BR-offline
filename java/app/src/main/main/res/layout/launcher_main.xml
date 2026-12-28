@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FF14151F">
+
+    <ImageView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:scaleType="centerCrop"
+        android:src="@drawable/lm_bg" />
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/lm_content"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            app:layout_constraintDimensionRatio="1650:720"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent">
+
+        <androidx.constraintlayout.widget.Guideline android:id="@+id/lm_line_top" android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="horizontal" app:layout_constraintGuide_percent="0.1111" />
+
+        <androidx.constraintlayout.widget.Guideline android:id="@+id/lm_line_rub" android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="vertical" app:layout_constraintGuide_percent="0.7242" />
+
+        <androidx.constraintlayout.widget.Guideline android:id="@+id/lm_line_rc" android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="vertical" app:layout_constraintGuide_percent="0.8958" />
+
+        <ImageView android:id="@+id/lm_crown" android:src="@drawable/lm_crown" android:scaleType="fitCenter" android:layout_width="0dp" android:layout_height="0dp" app:layout_constraintWidth_percent="0.0248" app:layout_constraintHeight_percent="0.0569" app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintTop_toTopOf="parent" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintHorizontal_bias="0.0423" app:layout_constraintVertical_bias="0.0604" />
+
+        <TextView android:id="@+id/lm_nick" android:includeFontPadding="false" android:singleLine="true" android:ellipsize="end" android:gravity="center_vertical" android:textColor="#FFFFFFFF" android:fontFamily="@font/roboto_medium" android:layout_width="0dp" android:layout_height="0dp" app:layout_constraintWidth_percent="0.1455" app:layout_constraintHeight_percent="0.0556" app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintTop_toTopOf="parent" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintHorizontal_bias="0.0894" app:layout_constraintVertical_bias="0.0618" />
+
+        <ImageView android:id="@+id/lm_settings" android:src="@drawable/lm_settings" android:scaleType="fitCenter" android:layout_width="0dp" android:layout_height="0dp" app:layout_constraintWidth_percent="0.0412" app:layout_constraintHeight_percent="0.0986" app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintTop_toTopOf="parent" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintHorizontal_bias="0.2358" app:layout_constraintVertical_bias="0.0447" />
+
+        <ImageView android:id="@+id/lm_info" android:src="@drawable/lm_info" android:scaleType="fitCenter" android:layout_width="0dp" android:layout_height="0dp" app:layout_constraintWidth_percent="0.0412" app:layout_constraintHeight_percent="0.0986" app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintTop_toTopOf="parent" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintHorizontal_bias="0.2876" app:layout_constraintVertical_bias="0.0447" />
+
+        <TextView android:id="@+id/lm_money" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:includeFontPadding="false" android:singleLine="true" android:textColor="#FFFFFFFF" android:fontFamily="@font/roboto_medium" app:layout_constraintEnd_toStartOf="@id/lm_line_rub" app:layout_constraintTop_toTopOf="@id/lm_line_top" app:layout_constraintBottom_toBottomOf="@id/lm_line_top" />
+
+        <ImageView android:id="@+id/lm_rub" android:src="@drawable/lm_rub" android:scaleType="fitCenter" android:layout_width="0dp" android:layout_height="0dp" app:layout_constraintWidth_percent="0.0145" app:layout_constraintHeight_percent="0.0444" app:layout_constraintEnd_toStartOf="@id/lm_money" app:layout_constraintTop_toTopOf="@id/lm_line_top" app:layout_constraintBottom_toBottomOf="@id/lm_line_top" />
+
+        <ImageView android:id="@+id/lm_exchange" android:src="@drawable/lm_exchange" android:scaleType="fitCenter" android:layout_width="0dp" android:layout_height="0dp" app:layout_constraintWidth_percent="0.0412" app:layout_constraintHeight_percent="0.0986" app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintTop_toTopOf="parent" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintHorizontal_bias="0.7655" app:layout_constraintVertical_bias="0.0693" />
+
+        <TextView android:id="@+id/lm_bc" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:includeFontPadding="false" android:singleLine="true" android:textColor="#FFFFFFFF" android:fontFamily="@font/roboto_medium" app:layout_constraintEnd_toStartOf="@id/lm_line_rc" app:layout_constraintTop_toTopOf="@id/lm_line_top" app:layout_constraintBottom_toBottomOf="@id/lm_line_top" />
+
+        <ImageView android:id="@+id/lm_rc" android:src="@drawable/lm_rc" android:scaleType="fitCenter" android:layout_width="0dp" android:layout_height="0dp" app:layout_constraintWidth_percent="0.0230" app:layout_constraintHeight_percent="0.0361" app:layout_constraintEnd_toStartOf="@id/lm_bc" app:layout_constraintTop_toTopOf="@id/lm_line_top" app:layout_constraintBottom_toBottomOf="@id/lm_line_top" />
+
+        <ImageView android:id="@+id/lm_plus" android:src="@drawable/lm_plus" android:scaleType="fitCenter" android:layout_width="0dp" android:layout_height="0dp" app:layout_constraintWidth_percent="0.0412" app:layout_constraintHeight_percent="0.0986" app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintTop_toTopOf="parent" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintHorizontal_bias="0.9456" app:layout_constraintVertical_bias="0.0632" />
+
+        <ImageView android:id="@+id/lm_news" android:src="@drawable/lm_news" android:scaleType="fitCenter" android:layout_width="0dp" android:layout_height="0dp" app:layout_constraintWidth_percent="0.1515" app:layout_constraintHeight_percent="0.2569" app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintTop_toTopOf="parent" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintHorizontal_bias="0.0629" app:layout_constraintVertical_bias="0.2486" />
+
+        <ImageView android:id="@+id/lm_shop" android:src="@drawable/lm_shop" android:scaleType="fitCenter" android:layout_width="0dp" android:layout_height="0dp" app:layout_constraintWidth_percent="0.1564" app:layout_constraintHeight_percent="0.1292" app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintTop_toTopOf="parent" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintHorizontal_bias="0.0690" app:layout_constraintVertical_bias="0.8931" />
+
+        <ImageView android:id="@+id/lm_server" android:src="@drawable/lm_server" android:scaleType="fitCenter" android:layout_width="0dp" android:layout_height="0dp" app:layout_constraintWidth_percent="0.0891" app:layout_constraintHeight_percent="0.0542" app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintTop_toTopOf="parent" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintHorizontal_bias="0.8756" app:layout_constraintVertical_bias="0.6681" />
+
+        <ImageView android:id="@+id/lm_server_badge" android:src="@drawable/lm_server_badge" android:scaleType="fitCenter" android:layout_width="0dp" android:layout_height="0dp" app:layout_constraintWidth_percent="0.0491" app:layout_constraintHeight_percent="0.0736" app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintTop_toTopOf="parent" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintHorizontal_bias="0.9496" app:layout_constraintVertical_bias="0.6747" />
+
+        <ImageView android:id="@+id/lm_server_arrow" android:src="@drawable/lm_arrow" android:scaleType="fitCenter" android:layout_width="0dp" android:layout_height="0dp" app:layout_constraintWidth_percent="0.0158" app:layout_constraintHeight_percent="0.0500" app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintTop_toTopOf="parent" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintHorizontal_bias="0.9791" app:layout_constraintVertical_bias="0.6711" />
+
+        <ImageView android:id="@+id/lm_play" android:src="@drawable/lm_play" android:scaleType="fitCenter" android:layout_width="0dp" android:layout_height="0dp" app:layout_constraintWidth_percent="0.2030" app:layout_constraintHeight_percent="0.1847" app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintTop_toTopOf="parent" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintHorizontal_bias="0.9582" app:layout_constraintVertical_bias="0.8995" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</FrameLayout>
