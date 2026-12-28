@@ -1,0 +1,127 @@
+apply plugin: 'com.android.application'
+
+import org.apache.tools.ant.taskdefs.condition.Os
+
+def jniDir = rootProject.file('app/src/main/cpp')
+def nativeOut = file("$buildDir/ndk")
+def nativeLibs = file("$nativeOut/libs")
+
+def findNdkBuild = {
+    def local = new Properties()
+    def localFile = rootProject.file('local.properties')
+    if (localFile.exists()) localFile.withInputStream { local.load(it) }
+
+    def ndkPathFile = new File(jniDir, 'ndkpath.txt')
+    def sdkNdk = local.getProperty('sdk.dir') ?
+            new File(local.getProperty('sdk.dir'), 'ndk/16.1.4479499') : null
+    def candidates = [
+            local.getProperty('samp.ndk.dir'),
+            ndkPathFile.exists() ? ndkPathFile.text.trim() : null,
+            System.getenv('ANDROID_NDK_HOME'),
+            local.getProperty('ndk.dir'),
+            sdkNdk?.absolutePath
+    ]
+    def executable = Os.isFamily(Os.FAMILY_WINDOWS) ? 'ndk-build.cmd' : 'ndk-build'
+    for (candidate in candidates) {
+        if (candidate) {
+            def ndkBuild = new File(candidate.trim(), executable)
+            if (ndkBuild.isFile()) return ndkBuild
+        }
+    }
+    throw new GradleException(
+            "Android NDK r16b/r17c not found. Set samp.ndk.dir in local.properties."
+    )
+}
+
+task ndkBuild(type: Exec) {
+    def unixPath = { File path -> path.absolutePath.replace('\\', '/') }
+    def ndkPath = { File path ->
+        if (!Os.isFamily(Os.FAMILY_WINDOWS)) return unixPath(path)
+
+        def process = new ProcessBuilder(
+                'cmd.exe', '/c',
+                "for %I in (\"${path.absolutePath}\") do @echo %~sI"
+        ).redirectErrorStream(true).start()
+        def shortPath = process.inputStream.getText('UTF-8').trim()
+        if (process.waitFor() != 0 || !shortPath) {
+            throw new GradleException("Could not resolve Windows short path for ${path}.")
+        }
+        return shortPath.replace('\\', '/')
+    }
+    inputs.files(fileTree(jniDir) {
+        include '**/*.c', '**/*.cpp', '**/*.h', '**/*.hpp', 'Android.mk', 'Application.mk'
+    })
+    inputs.files(fileTree(rootProject.file('../jni/santrope-tea-gtasa/encryption')) {
+        include '**/*.c', '**/*.cpp', '**/*.h', '**/*.hpp'
+    })
+    outputs.dir(nativeOut)
+
+    doFirst {
+        commandLine findNdkBuild().absolutePath,
+                'NDK_PROJECT_PATH=null',
+                "APP_BUILD_SCRIPT=${ndkPath(new File(jniDir, 'Android.mk'))}",
+                "NDK_APPLICATION_MK=${ndkPath(new File(jniDir, 'Application.mk'))}",
+                "NDK_OUT=${ndkPath(new File(nativeOut, 'obj'))}",
+                "NDK_LIBS_OUT=${ndkPath(nativeLibs)}",
+                "-j${Runtime.runtime.availableProcessors()}"
+    }
+}
+
+preBuild.dependsOn ndkBuild
+
+android {
+    namespace "com.byreytiz.game"
+
+    sourceSets {
+        main {
+            jniLibs.srcDirs += nativeLibs
+        }
+    }
+
+    compileSdkVersion 36
+
+    compileOptions {
+        // в коде используются лямбды
+        sourceCompatibility 1.8
+        targetCompatibility 1.8
+    }
+
+
+    defaultConfig {
+        minSdkVersion 17
+        targetSdkVersion 28
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+
+        applicationId "com.byreytiz.game"
+        versionName "weikton-games-0.1"
+        versionCode 10
+        vectorDrawables.useSupportLibrary = true
+
+        multiDexEnabled = true
+
+        ndk {
+            abiFilters 'armeabi-v7a'
+        }
+    }
+}
+
+dependencies {
+    implementation fileTree(dir: "libs", include: ["*.jar"])
+    implementation 'androidx.appcompat:appcompat:1.3.1'
+    implementation 'com.google.android.material:material:1.4.0'
+    implementation 'com.tuyenmonkey:mkloader:1.4.0'
+    implementation group: 'org.ini4j', name: 'ini4j', version: '0.5.4'
+    implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
+    implementation "com.github.skydoves:colorpickerpreference:2.0.4"
+    implementation 'com.google.code.gson:gson:2.8.9'
+    implementation 'androidx.recyclerview:recyclerview:1.2.1'
+    testImplementation 'junit:junit:4.12'
+    implementation 'com.github.Triggertrap:SeekArc:v1.1'
+    implementation 'com.akexorcist:round-corner-progress-bar:2.1.2'
+    implementation 'com.dinuscxj:circleprogressbar:1.3.6'
+    implementation 'com.makeramen:roundedimageview:2.3.0'
+    implementation 'com.github.bumptech.glide:glide:4.13.0'
+    annotationProcessor 'com.github.bumptech.glide:compiler:4.13.0'
+    implementation 'com.github.hzy3774:AndroidP7zip:v1.7.2'
+    implementation 'com.github.smarteist:autoimageslider:1.4.0'
+}
